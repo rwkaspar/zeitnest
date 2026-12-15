@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
+import MaintenanceBanner from './components/MaintenanceBanner';
 import Footer from './components/Footer';
 import FeedbackWidget from './components/FeedbackWidget';
 import LandingPage from './pages/LandingPage';
@@ -73,6 +74,7 @@ function App() {
     <AuthProvider>
       <Router>
         <div className="app">
+          <MaintenanceBanner />
           <Navbar />
           <main className="main-content">
             <AppRoutes />
