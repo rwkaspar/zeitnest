@@ -76,7 +76,7 @@ function AccountPage() {
 
           <div className="profile-section">
             <h3>Datenschutz (DSGVO)</h3>
-            <p style={{ color: '#6b7c93', fontSize: '0.9rem', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--text-light)', fontSize: '0.9rem', marginBottom: '16px' }}>
               Gem&auml;&szlig; der DSGVO haben Sie das Recht, Ihre Daten zu exportieren oder Ihr Konto
               vollst&auml;ndig zu l&ouml;schen.
             </p>
@@ -93,7 +93,7 @@ function AccountPage() {
 
           <div className="profile-section">
             <h3 style={{ color: '#d9534f' }}>Konto l&ouml;schen</h3>
-            <p style={{ color: '#6b7c93', fontSize: '0.9rem', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--text-light)', fontSize: '0.9rem', marginBottom: '16px' }}>
               Wenn Sie Ihr Konto l&ouml;schen, werden <strong>alle Ihre Daten unwiderruflich entfernt</strong> &ndash;
               einschlie&szlig;lich Profil, Nachrichten, Buchungen und Bewertungen. Dies kann nicht r&uuml;ckg&auml;ngig
               gemacht werden.
@@ -266,7 +266,7 @@ function FuehrungszeugnisSection() {
 
   const status = info?.fz_status || 'not_submitted';
   const badges = {
-    not_submitted: { text: 'Noch nicht eingereicht', color: '#6b7c93', bg: '#f1f3f5' },
+    not_submitted: { text: 'Noch nicht eingereicht', color: 'var(--text-light)', bg: '#f1f3f5' },
     pending: { text: 'Wird geprüft', color: '#856404', bg: '#fff8db' },
     verified: { text: '✓ Geprüft', color: '#1e7a3a', bg: '#e6f4ea' },
     rejected: { text: 'Abgelehnt', color: '#c0392b', bg: '#fdecea' },

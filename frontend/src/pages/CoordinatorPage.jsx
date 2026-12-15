@@ -7,7 +7,7 @@ const STATUS_LABELS = {
   new: { label: 'Neu', color: '#5a6878', bg: '#f1f3f5' },
   in_contact: { label: 'Im Erstkontakt', color: '#856404', bg: '#fff8db' },
   matched: { label: 'Vermittelt', color: '#1e7a3a', bg: '#e6f4ea' },
-  paused: { label: 'Pausiert', color: '#6b7c93', bg: '#eceff4' },
+  paused: { label: 'Pausiert', color: 'var(--text-light)', bg: '#eceff4' },
 };
 
 const STATUS_OPTIONS = [

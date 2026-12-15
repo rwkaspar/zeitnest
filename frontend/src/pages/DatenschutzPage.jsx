@@ -138,7 +138,7 @@ function DatenschutzPage() {
           ist stets auf dieser Seite verf&uuml;gbar.
         </p>
 
-        <p style={{ marginTop: '32px', color: '#6b7c93', fontSize: '0.85rem' }}>
+        <p style={{ marginTop: '32px', color: 'var(--text-light)', fontSize: '0.85rem' }}>
           Stand: April 2026
         </p>
       </div>

@@ -1,323 +1,265 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Einblenden from '../components/Einblenden';
+import {
+  NestSzene, FaedenKante,
+  ZeichenTasse, ZeichenHerz, ZeichenSchild, ZeichenNest, ZeichenBuch, ZeichenHaus, ZeichenHaeuser,
+  ZeichenTandem, ZeichenStern, ZeichenDrachen, ZeichenBrille, ZeichenHausHerz, ZeichenSanduhr,
+  ZeichenPfeil, ZeichenHaken,
+} from '../components/Zeichen';
+
+/*
+ * Startseite. Rhythmus: dunkler Kopf (die Uhr leuchtet über dem Nest), helles Papier,
+ * getönte Fläche, Papier, farbiger Abschnitt in Nest-Petrol, zum Schluss wieder dunkel.
+ */
+
+const WARUM = [
+  {
+    Zeichen: ZeichenTasse,
+    farbe: 'koralle',
+    titel: 'Entlastung für Eltern',
+    text: 'Finden Sie verlässliche und liebevolle Betreuung für Ihre Kinder – flexibel und in Ihrer Nähe.',
+  },
+  {
+    Zeichen: ZeichenHerz,
+    farbe: 'gold',
+    titel: 'Sinn & Freude für Helfende',
+    text: 'Verbringen Sie wertvolle Zeit mit Kindern – als Wunschoma oder Wunschopa, Studierende:r, Nachbar:in oder Patenfamilie.',
+  },
+  {
+    Zeichen: ZeichenSchild,
+    farbe: 'nest',
+    titel: 'Vertrauen & Sicherheit',
+    text: 'Verifizierte Profile, geprüftes erweitertes Führungszeugnis mit „Geprüft“-Abzeichen und ein Kennenlern-Leitfaden, der Schritt für Schritt zu einem vertrauensvollen Miteinander führt.',
+  },
+];
+
+const HELFENDE = [
+  { Zeichen: ZeichenBuch, titel: 'Studierende & junge Erwachsene', text: 'Babysitting, Nachhilfe und Randzeiten – junge Menschen mit Energie und flexiblen Zeiten.' },
+  { Zeichen: ZeichenHaus, titel: 'Nachbarschaftshilfe', text: 'Menschen aus dem Quartier, die verlässlich einspringen – kurze Wege, schnelle Hilfe.' },
+  { Zeichen: ZeichenHaeuser, titel: 'Patenfamilien', text: 'Familien helfen Familien: eine gefestigte Familie begleitet eine, die gerade Unterstützung braucht.' },
+  { Zeichen: ZeichenTandem, titel: 'Eltern-Tandem', text: 'Alleinerziehende und Eltern, die sich gegenseitig entlasten – gemeinsam ist der Alltag leichter.' },
+  { Zeichen: ZeichenStern, titel: 'Ehrenamtliche mit Fachkompetenz', text: 'Vorlese-, Lern- und Musikpaten, Sport und Handwerk – Menschen, die ihr Können weitergeben.' },
+];
+
+const FUER_WEN = [
+  {
+    id: 'kinder',
+    Zeichen: ZeichenDrachen,
+    farbe: 'gold',
+    wer: 'Für Kinder',
+    satz: <>Neue Welten entdecken, <em>Wurzeln spüren.</em></>,
+    punkte: [
+      ['Neue Bezugspersonen', 'Kinder profitieren enorm von stabilen Beziehungen außerhalb der Kernfamilie. Eine Wunschoma oder ein Wunschopa wird zu einer verlässlichen Vertrauensperson – jemand, der zuhört, tröstet und bedingungslos Zeit schenkt.'],
+      ['Lebenserfahrung & Geschichten', 'Ältere Menschen bringen einen Schatz an Erfahrungen, Geschichten und Wissen mit, den kein Bildschirm ersetzen kann. Kinder lernen von einer anderen Generation – über frühere Zeiten, Handwerk, Natur und das Leben selbst.'],
+      ['Soziale Kompetenz', 'Der Umgang mit verschiedenen Altersgruppen stärkt Empathie, Geduld und Kommunikationsfähigkeit. Kinder lernen, Respekt und Rücksicht gegenüber älteren Menschen zu entwickeln – Werte, die ein Leben lang tragen.'],
+      ['Neue Impulse & Hobbys', 'Ob gemeinsam Gärtnern, Backen, Basteln oder Geschichten vorlesen – Wunschgroßeltern bringen andere Interessen und Aktivitäten mit als die Eltern und eröffnen Kindern neue Horizonte.'],
+    ],
+  },
+  {
+    id: 'senioren',
+    Zeichen: ZeichenBrille,
+    farbe: 'koralle',
+    wer: 'Für Senioren',
+    satz: <>Gebraucht werden, weitergeben, <em>lebendig bleiben.</em></>,
+    punkte: [
+      ['Sinn & Erfüllung', 'Im Ruhestand fehlt vielen das Gefühl, gebraucht zu werden. Als Wunschoma oder Wunschopa übernehmen Sie eine bedeutungsvolle Rolle – Sie machen einen echten Unterschied im Leben einer Familie.'],
+      ['Auch ohne eigene Enkel', 'Nicht jeder hat Enkel – und nicht alle Großeltern leben in der Nähe. Zeitnest ermöglicht auch kinderlosen oder enkellosen Menschen, eine liebevolle Beziehung zu Kindern aufzubauen und Zuneigung weiterzugeben.'],
+      ['Aktiv & verbunden bleiben', 'Kinderlachen ist die beste Medizin. Der regelmäßige Kontakt mit jungen Familien hält geistig fit, bringt Freude in den Alltag und schützt vor Einsamkeit – einem der größten Gesundheitsrisiken im Alter.'],
+      ['Wissen & Werte weitergeben', 'Ihre Lebenserfahrung ist wertvoll. Ob Kochen, Handwerken, Musik oder einfach Zuhören – geben Sie weiter, was Sie ausmacht, und hinterlassen Sie Spuren im Leben eines Kindes.'],
+    ],
+  },
+  {
+    id: 'eltern',
+    Zeichen: ZeichenHausHerz,
+    farbe: 'nest',
+    wer: 'Für Eltern',
+    satz: <>Es braucht ein Dorf, um ein Kind <em>großzuziehen.</em></>,
+    punkte: [
+      ['Zurück zum Dorf-Prinzip', 'Früher kümmerte sich der ganze Stamm um die Kinder – Großeltern, Nachbarn, die Gemeinschaft. Heute tragen Eltern diese Last oft allein. Zeitnest bringt dieses Netzwerk zurück und gibt Eltern die Unterstützung, die früher selbstverständlich war.'],
+      ['Paarzeit schützen', 'Was nützt es, wenn Eltern jede Minute dem Kind widmen, aber die Beziehung zum Partner dabei auf der Strecke bleibt? Eine starke Partnerschaft ist das Fundament einer glücklichen Familie. Zeitnest schafft Freiräume für gemeinsame Zeit zu zweit.'],
+      ['Me-Time ohne schlechtes Gewissen', 'Ausgebrannte Eltern können nicht die besten Eltern sein. Eine Stunde für sich selbst – ob Sport, Freunde oder einfach Ruhe – ist kein Luxus, sondern notwendig. Und die Kinder sind dabei in liebevollen, erfahrenen Händen.'],
+      ['Vertrauen statt Fremde', 'Anders als bei klassischer Kinderbetreuung entsteht hier eine echte, langfristige Beziehung. Die Zeitschenker:innen werden Teil des erweiterten Familienkreises – mit einem Kennenlernen in Ihrem Tempo und nach Ihren Regeln.'],
+    ],
+  },
+  {
+    id: 'helfende',
+    Zeichen: ZeichenSanduhr,
+    farbe: 'salbei',
+    wer: 'Für alle, die Zeit schenken',
+    satz: <>Ehrenamt, <em>das verbindet.</em></>,
+    punkte: [
+      ['Unkompliziert starten', 'Kostenlos und ohne Vereinsbürokratie: Profil anlegen, Familien in Ihrer Nähe finden, in Ihrem Tempo kennenlernen. Sie entscheiden selbst, wem Sie Ihre Zeit schenken – der Kennenlern-Leitfaden und verifizierte Profile geben dabei Sicherheit.'],
+      ['Anschluss & Gemeinschaft', 'Neu in der Stadt, im Studium oder einfach auf der Suche nach echtem Kontakt? Über Zeitnest finden Sie Familienanschluss und ein Netzwerk im Quartier – Beziehungen, die weit über die Betreuung hinaus tragen.'],
+      ['Erfahrung fürs Leben', 'Gerade für junge Helfende ist die Zeit mit Kindern wertvolle Praxis – ob für Pädagogik, Soziale Arbeit oder Medizin. Bewertungen zufriedener Familien werden zu Referenzen, die man vorzeigen kann.'],
+      ['Flexibel nach Ihrer Zeit', 'Sie bestimmen, wie viel Sie geben: der feste Nachmittag pro Woche, gelegentliches Einspringen oder Hilfe in den Ferien. Ihr Profil zeigt, was Sie anbieten – Familien richten sich danach.'],
+    ],
+  },
+];
+
+const SCHRITTE = [
+  ['Profil erstellen', 'Registrieren Sie sich als Elternteil – oder schenken Sie Zeit und wählen Sie, als was Sie helfen möchten.'],
+  ['Passende Person finden', 'Filtern Sie nach Nähe, Helfer-Kategorie und Fähigkeiten – und finden Sie die perfekte Ergänzung für Ihre Familie.'],
+  ['Kennenlernen', 'Nutzen Sie unseren Leitfaden für ein erstes Treffen und bauen Sie gegenseitiges Vertrauen auf.'],
+  ['Gemeinsam starten', 'Vereinbaren Sie regelmäßige Treffen und genießen Sie die neue Verbindung.'],
+];
 
 function LandingPage() {
   return (
-    <div>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-text">
-            <img src="/logo.png" alt="Zeitnest Logo" className="hero-logo" />
-            <h1>
-              Zeit schenken. <span className="highlight">Zeit gewinnen.</span>
+    <div className="zn-start">
+      {/* ───────── Kopf: die Uhr leuchtet über dem Nest ───────── */}
+      <section className="zn-kopf" aria-labelledby="zn-titel">
+        <div className="zn-rahmen zn-kopf-raster">
+          <div className="zn-kopf-text">
+            <p className="augenbraue zn-auf">Wunschgro&szlig;eltern &middot; jetzt in Altm&uuml;hlfranken</p>
+            <h1 id="zn-titel" className="zn-titel">
+              <span className="zn-auf" style={{ animationDelay: '80ms' }}>Zeit schenken.</span>
+              <em className="zn-auf" style={{ animationDelay: '220ms' }}>Zeit gewinnen.</em>
             </h1>
-            <p>
+            <p className="zn-lead zn-auf" style={{ animationDelay: '360ms' }}>
               Zeitnest bringt Familien mit Menschen zusammen, die Zeit schenken m&ouml;chten &ndash;
-              Wunschgro&szlig;eltern, Studierende, Nachbarn, Patenfamilien.
-              Kinder erleben Abenteuer, Eltern gewinnen Freiraum, Helfende finden Sinn und Anschluss.
+              Wunschgro&szlig;eltern, Studierende, Nachbarn, Patenfamilien.{' '}
+              <span className="zn-hell">Kinder erleben Abenteuer, Eltern gewinnen Freiraum, Helfende finden Sinn und Anschluss.</span>
             </p>
-            <div className="hero-buttons">
-              <Link to="/register" className="btn btn-primary btn-lg">
-                Jetzt kostenlos registrieren
-              </Link>
-              <Link to="/leitfaden" className="btn btn-outline btn-lg">
-                So funktioniert's
-              </Link>
+            <div className="zn-knoepfe zn-auf" style={{ animationDelay: '500ms' }}>
+              <Link to="/register" className="btn btn-glut btn-lg">Jetzt kostenlos registrieren</Link>
+              <Link to="/leitfaden" className="btn btn-hell-rand btn-lg">So funktioniert&apos;s</Link>
             </div>
+            <ul className="zn-vertrauen zn-auf" style={{ animationDelay: '640ms' }}>
+              <li><ZeichenHaken groesse={20} /> Kostenlos &amp; gemeinn&uuml;tzig</li>
+              <li><ZeichenHaken groesse={20} /> Gepr&uuml;ftes F&uuml;hrungszeugnis</li>
+              <li><ZeichenHaken groesse={20} /> Kennenlernen in Ihrem Tempo</li>
+            </ul>
           </div>
-          <div className="hero-illustration">
-            <img src="/illustrations/feature-kennenlernen.webp" alt="" />
+          <div className="zn-kopf-bild zn-auf" style={{ animationDelay: '260ms' }}>
+            <NestSzene />
+          </div>
+        </div>
+        <FaedenKante />
+      </section>
+
+      {/* ───────── Warum ───────── */}
+      <section className="zn-abschnitt" aria-labelledby="zn-warum">
+        <div className="zn-rahmen">
+          <Einblenden>
+            <p className="augenbraue zn-ton-koralle">Warum Zeitnest</p>
+            <h2 id="zn-warum" className="zn-gross">
+              Kinder gewinnen Bezugspersonen, Eltern gewinnen Freiraum.{' '}
+              <em className="zn-ton-nest">Wer Zeit schenkt, gewinnt oft am meisten.</em>
+            </h2>
+          </Einblenden>
+          <div className="zn-raster-3">
+            {WARUM.map(({ Zeichen, farbe, titel, text }, i) => (
+              <Einblenden key={titel} verzoegerung={i * 110} className="karte zn-karte">
+                <span className={`zn-plakette zn-plakette-${farbe}`}><Zeichen groesse={26} /></span>
+                <h3>{titel}</h3>
+                <p>{text}</p>
+              </Einblenden>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="features">
-        <div className="container">
-          <h2>Warum Zeitnest?</h2>
-          <div className="features-grid">
-            <div className="card feature-card">
-              <div className="icon"><img src="/illustrations/feature-eltern-entlastung.webp" alt="" /></div>
-              <h3>Entlastung f&uuml;r Eltern</h3>
-              <p>Finden Sie verl&auml;ssliche und liebevolle Betreuung f&uuml;r Ihre Kinder &ndash; flexibel und in Ihrer N&auml;he.</p>
+      {/* ───────── 01 · Wer Zeit schenkt ───────── */}
+      <section className="zn-abschnitt zn-flaeche" aria-labelledby="zn-wer">
+        <div className="zn-rahmen">
+          <Einblenden className="zn-kopfzeile">
+            <div>
+              <p className="augenbraue zn-ton-nest">01 &middot; Wer Zeit schenkt</p>
+              <h2 id="zn-wer" className="zn-mittel">Wer bei Zeitnest <em>Zeit schenkt.</em></h2>
             </div>
-            <div className="card feature-card">
-              <div className="icon"><img src="/illustrations/feature-senioren-sinn.webp" alt="" /></div>
-              <h3>Sinn &amp; Freude f&uuml;r Helfende</h3>
-              <p>Verbringen Sie wertvolle Zeit mit Kindern &ndash; als Wunschoma oder Wunschopa, Studierende:r, Nachbar:in oder Patenfamilie.</p>
-            </div>
-            <div className="card feature-card">
-              <div className="icon"><img src="/illustrations/feature-kennenlernen.webp" alt="" /></div>
-              <h3>Vertrauen &amp; Sicherheit</h3>
-              <p>Verifizierte Profile, gepr&uuml;ftes erweitertes F&uuml;hrungszeugnis mit &bdquo;Gepr&uuml;ft&ldquo;-Abzeichen und ein Kennenlern-Leitfaden, der Schritt f&uuml;r Schritt zu einem vertrauensvollen Miteinander f&uuml;hrt.</p>
-            </div>
+            <p className="zn-beitext">
+              Freiwillige Kinderbetreuung hat viele Gesichter. W&auml;hlen Sie bei der Registrierung,
+              als was Sie helfen m&ouml;chten &ndash; und Familien finden Sie gezielt nach Kategorie
+              und F&auml;higkeiten wie Erste Hilfe, Vorlesen, Musik oder Nachhilfe.
+            </p>
+          </Einblenden>
+
+          <div className="zn-helfende">
+            <Einblenden className="zn-herz">
+              <span className="zn-plakette zn-plakette-glut"><ZeichenNest groesse={30} /></span>
+              <div>
+                <p className="augenbraue">Das Herz von Zeitnest</p>
+                <h3>Wunschgro&szlig;eltern</h3>
+                <p>Seniorinnen und Senioren, die Enkel-Zeit verschenken &ndash; regelm&auml;&szlig;ig und verl&auml;sslich.</p>
+              </div>
+            </Einblenden>
+            {HELFENDE.map(({ Zeichen, titel, text }, i) => (
+              <Einblenden key={titel} verzoegerung={(i % 3) * 90} className={`karte zn-karte zn-klein ${i < 3 ? 'zn-drittel' : 'zn-haelfte'}`}>
+                <span className="zn-plakette zn-plakette-nest"><Zeichen groesse={24} /></span>
+                <h3>{titel}</h3>
+                <p>{text}</p>
+              </Einblenden>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="features" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <h2>Wer bei Zeitnest Zeit schenkt</h2>
-          <p style={{ textAlign: 'center', color: '#5a6878', maxWidth: '640px', margin: '0 auto 32px' }}>
-            Freiwillige Kinderbetreuung hat viele Gesichter. W&auml;hlen Sie bei der Registrierung,
-            als was Sie helfen m&ouml;chten &ndash; und Familien finden Sie gezielt nach Kategorie
-            und F&auml;higkeiten wie Erste Hilfe, Vorlesen, Musik oder Nachhilfe.
-          </p>
-          <div className="features-grid">
-            <div className="card feature-card">
-              <h3>Wunschgro&szlig;eltern</h3>
-              <p>Das Herz von Zeitnest: Seniorinnen und Senioren, die Enkel-Zeit verschenken &ndash; regelm&auml;&szlig;ig und verl&auml;sslich.</p>
+      {/* ───────── 02 · Für wen ───────── */}
+      <section className="zn-abschnitt" aria-labelledby="zn-fuer">
+        <div className="zn-rahmen">
+          <Einblenden>
+            <p className="augenbraue zn-ton-koralle">02 &middot; F&uuml;r wen</p>
+            <h2 id="zn-fuer" className="zn-mittel">Ein Nest f&uuml;r <em>alle Generationen.</em></h2>
+          </Einblenden>
+
+          {FUER_WEN.map(({ id, Zeichen, farbe, wer, satz, punkte }) => (
+            <div key={id} className={`zn-gruppe zn-gruppe-${farbe}`}>
+              <Einblenden className="zn-gruppe-kopf">
+                <span className={`zn-plakette zn-plakette-${farbe} zn-plakette-gross`}><Zeichen groesse={34} /></span>
+                <h3 id={`zn-gruppe-${id}`} className="augenbraue">{wer}</h3>
+                <p className="zn-gruppe-satz">{satz}</p>
+              </Einblenden>
+              <ol className="zn-punkte">
+                {punkte.map(([titel, text], n) => (
+                  <Einblenden als="li" key={titel} verzoegerung={(n % 2) * 100}>
+                    <span className="zn-punkt-nr" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>
+                    <h4>{titel}</h4>
+                    <p>{text}</p>
+                  </Einblenden>
+                ))}
+              </ol>
             </div>
-            <div className="card feature-card">
-              <h3>Studierende &amp; junge Erwachsene</h3>
-              <p>Babysitting, Nachhilfe und Randzeiten &ndash; junge Menschen mit Energie und flexiblen Zeiten.</p>
-            </div>
-            <div className="card feature-card">
-              <h3>Nachbarschaftshilfe</h3>
-              <p>Menschen aus dem Quartier, die verl&auml;sslich einspringen &ndash; kurze Wege, schnelle Hilfe.</p>
-            </div>
-            <div className="card feature-card">
-              <h3>Patenfamilien</h3>
-              <p>Familien helfen Familien: eine gefestigte Familie begleitet eine, die gerade Unterst&uuml;tzung braucht.</p>
-            </div>
-            <div className="card feature-card">
-              <h3>Eltern-Tandem</h3>
-              <p>Alleinerziehende und Eltern, die sich gegenseitig entlasten &ndash; gemeinsam ist der Alltag leichter.</p>
-            </div>
-            <div className="card feature-card">
-              <h3>Ehrenamtliche mit Fachkompetenz</h3>
-              <p>Vorlese-, Lern- und Musikpaten, Sport und Handwerk &ndash; Menschen, die ihr K&ouml;nnen weitergeben.</p>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      <section className="audience-section audience-children">
-        <div className="container">
-          <div className="audience-header">
-            <div className="audience-icon"><img src="/illustrations/header-kinder.webp" alt="" /></div>
-            <h2>F&uuml;r Kinder</h2>
-            <p className="audience-subtitle">Neue Welten entdecken, Wurzeln sp&uuml;ren</p>
-          </div>
-          <div className="audience-grid">
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/kinder-bezugspersonen.webp" alt="" /></div>
-              <h3>Neue Bezugspersonen</h3>
-              <p>
-                Kinder profitieren enorm von stabilen Beziehungen au&szlig;erhalb der Kernfamilie.
-                Eine Wunschoma oder ein Wunschopa wird zu einer verl&auml;sslichen Vertrauensperson &ndash;
-                jemand, der zuh&ouml;rt, tr&ouml;stet und bedingungslos Zeit schenkt.
-              </p>
-            </div>
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/kinder-geschichten.webp" alt="" /></div>
-              <h3>Lebenserfahrung &amp; Geschichten</h3>
-              <p>
-                &Auml;ltere Menschen bringen einen Schatz an Erfahrungen, Geschichten und Wissen mit,
-                den kein Bildschirm ersetzen kann. Kinder lernen von einer anderen Generation &ndash;
-                &uuml;ber fr&uuml;here Zeiten, Handwerk, Natur und das Leben selbst.
-              </p>
-            </div>
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/kinder-soziale-kompetenz.webp" alt="" /></div>
-              <h3>Soziale Kompetenz</h3>
-              <p>
-                Der Umgang mit verschiedenen Altersgruppen st&auml;rkt Empathie, Geduld und
-                Kommunikationsf&auml;higkeit. Kinder lernen, Respekt und R&uuml;cksicht gegen&uuml;ber
-                &auml;lteren Menschen zu entwickeln &ndash; Werte, die ein Leben lang tragen.
-              </p>
-            </div>
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/kinder-impulse-hobbys.webp" alt="" /></div>
-              <h3>Neue Impulse &amp; Hobbys</h3>
-              <p>
-                Ob gemeinsam G&auml;rtnern, Backen, Basteln oder Geschichten vorlesen &ndash;
-                Wunschgro&szlig;eltern bringen andere Interessen und Aktivit&auml;ten mit als die Eltern
-                und er&ouml;ffnen Kindern neue Horizonte.
-              </p>
-            </div>
-          </div>
+      {/* ───────── 03 · So funktioniert's ───────── */}
+      <section className="zn-petrol" aria-labelledby="zn-so">
+        <div className="zn-rahmen zn-abschnitt-innen">
+          <Einblenden>
+            <p className="augenbraue zn-ton-gold">03 &middot; So funktioniert&apos;s</p>
+            <h2 id="zn-so" className="zn-mittel">In vier Schritten <em>zueinander.</em></h2>
+          </Einblenden>
+          <ol className="zn-zeitstrahl">
+            {SCHRITTE.map(([titel, text], n) => (
+              <Einblenden als="li" key={titel} verzoegerung={n * 120}>
+                <span className="zn-schritt-nr">{String(n + 1).padStart(2, '0')}</span>
+                <h3>{titel}</h3>
+                <p>{text}</p>
+              </Einblenden>
+            ))}
+          </ol>
+          <Link to="/leitfaden" className="zn-weiter">
+            Zum Kennenlern-Leitfaden <ZeichenPfeil groesse={22} />
+          </Link>
         </div>
       </section>
 
-      <section className="audience-section audience-seniors">
-        <div className="container">
-          <div className="audience-header">
-            <div className="audience-icon"><img src="/illustrations/header-senioren.webp" alt="" /></div>
-            <h2>F&uuml;r Senioren</h2>
-            <p className="audience-subtitle">Gebraucht werden, weitergeben, lebendig bleiben</p>
-          </div>
-          <div className="audience-grid">
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/senioren-erfuellung.webp" alt="" /></div>
-              <h3>Sinn &amp; Erf&uuml;llung</h3>
-              <p>
-                Im Ruhestand fehlt vielen das Gef&uuml;hl, gebraucht zu werden.
-                Als Wunschoma oder Wunschopa &uuml;bernehmen Sie eine bedeutungsvolle Rolle &ndash;
-                Sie machen einen echten Unterschied im Leben einer Familie.
-              </p>
+      {/* ───────── Schluss: wieder dunkel ───────── */}
+      <section className="zn-schluss" aria-labelledby="zn-bereit">
+        <div className="zn-rahmen">
+          <Einblenden>
+            <p className="augenbraue">Zeit schenken. Zeit gewinnen.</p>
+            <h2 id="zn-bereit" className="zn-gross">Bereit f&uuml;r eine <em>neue Verbindung?</em></h2>
+            <p className="zn-schluss-text">
+              Registrieren Sie sich jetzt kostenlos und finden Sie Ihr Zeitnest &ndash; mehr Zeit f&uuml;r alle.
+            </p>
+            <div className="zn-knoepfe zn-mitte">
+              <Link to="/register" className="btn btn-glut btn-lg">Kostenlos starten</Link>
+              <Link to="/leitfaden" className="btn btn-hell-rand btn-lg">Kennenlern-Leitfaden</Link>
             </div>
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/senioren-ohne-enkel.webp" alt="" /></div>
-              <h3>Auch ohne eigene Enkel</h3>
-              <p>
-                Nicht jeder hat Enkel &ndash; und nicht alle Gro&szlig;eltern leben in der N&auml;he.
-                Zeitnest erm&ouml;glicht auch kinderlosen oder enkellosen Menschen,
-                eine liebevolle Beziehung zu Kindern aufzubauen und Zuneigung weiterzugeben.
-              </p>
-            </div>
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/senioren-aktiv.webp" alt="" /></div>
-              <h3>Aktiv &amp; verbunden bleiben</h3>
-              <p>
-                Kinderlachen ist die beste Medizin. Der regelm&auml;&szlig;ige Kontakt mit jungen
-                Familien h&auml;lt geistig fit, bringt Freude in den Alltag und
-                sch&uuml;tzt vor Einsamkeit &ndash; einem der gr&ouml;&szlig;ten Gesundheitsrisiken im Alter.
-              </p>
-            </div>
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/senioren-wissen.webp" alt="" /></div>
-              <h3>Wissen &amp; Werte weitergeben</h3>
-              <p>
-                Ihre Lebenserfahrung ist wertvoll. Ob Kochen, Handwerken, Musik oder einfach
-                Zuh&ouml;ren &ndash; geben Sie weiter, was Sie ausmacht, und hinterlassen Sie
-                Spuren im Leben eines Kindes.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="audience-section audience-parents">
-        <div className="container">
-          <div className="audience-header">
-            <div className="audience-icon"><img src="/illustrations/header-eltern.webp" alt="" /></div>
-            <h2>F&uuml;r Eltern</h2>
-            <p className="audience-subtitle">Es braucht ein Dorf, um ein Kind gro&szlig;zuziehen</p>
-          </div>
-          <div className="audience-grid">
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/eltern-dorf.webp" alt="" /></div>
-              <h3>Zur&uuml;ck zum Dorf-Prinzip</h3>
-              <p>
-                Fr&uuml;her k&uuml;mmerte sich der ganze Stamm um die Kinder &ndash; Gro&szlig;eltern,
-                Nachbarn, die Gemeinschaft. Heute tragen Eltern diese Last oft allein.
-                Zeitnest bringt dieses Netzwerk zur&uuml;ck und gibt Eltern die Unterst&uuml;tzung,
-                die fr&uuml;her selbstverst&auml;ndlich war.
-              </p>
-            </div>
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/eltern-paarzeit.webp" alt="" /></div>
-              <h3>Paarzeit sch&uuml;tzen</h3>
-              <p>
-                Was n&uuml;tzt es, wenn Eltern jede Minute dem Kind widmen, aber die Beziehung
-                zum Partner dabei auf der Strecke bleibt? Eine starke Partnerschaft ist das
-                Fundament einer gl&uuml;cklichen Familie. Zeitnest schafft Freir&auml;ume f&uuml;r
-                gemeinsame Zeit zu zweit.
-              </p>
-            </div>
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/eltern-metime.webp" alt="" /></div>
-              <h3>Me-Time ohne schlechtes Gewissen</h3>
-              <p>
-                Ausgebrannte Eltern k&ouml;nnen nicht die besten Eltern sein.
-                Eine Stunde f&uuml;r sich selbst &ndash; ob Sport, Freunde oder einfach Ruhe &ndash;
-                ist kein Luxus, sondern notwendig. Und die Kinder sind dabei in
-                liebevollen, erfahrenen H&auml;nden.
-              </p>
-            </div>
-            <div className="audience-card">
-              <div className="audience-card-icon"><img src="/illustrations/eltern-vertrauen.webp" alt="" /></div>
-              <h3>Vertrauen statt Fremde</h3>
-              <p>
-                Anders als bei klassischer Kinderbetreuung entsteht hier eine echte,
-                langfristige Beziehung. Die Zeitschenker:innen werden Teil des erweiterten
-                Familienkreises &ndash; mit einem Kennenlernen in Ihrem Tempo und nach Ihren Regeln.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="audience-section audience-helpers">
-        <div className="container">
-          <div className="audience-header">
-            <div className="audience-icon"><img src="/illustrations/feature-senioren-sinn.webp" alt="" /></div>
-            <h2>F&uuml;r alle, die Zeit schenken</h2>
-            <p className="audience-subtitle">Ehrenamt, das verbindet</p>
-          </div>
-          <div className="audience-grid">
-            <div className="audience-card">
-              <h3>Unkompliziert starten</h3>
-              <p>
-                Kostenlos und ohne Vereinsb&uuml;rokratie: Profil anlegen, Familien in
-                Ihrer N&auml;he finden, in Ihrem Tempo kennenlernen. Sie entscheiden
-                selbst, wem Sie Ihre Zeit schenken &ndash; der Kennenlern-Leitfaden
-                und verifizierte Profile geben dabei Sicherheit.
-              </p>
-            </div>
-            <div className="audience-card">
-              <h3>Anschluss &amp; Gemeinschaft</h3>
-              <p>
-                Neu in der Stadt, im Studium oder einfach auf der Suche nach echtem
-                Kontakt? &Uuml;ber Zeitnest finden Sie Familienanschluss und ein
-                Netzwerk im Quartier &ndash; Beziehungen, die weit &uuml;ber die
-                Betreuung hinaus tragen.
-              </p>
-            </div>
-            <div className="audience-card">
-              <h3>Erfahrung f&uuml;rs Leben</h3>
-              <p>
-                Gerade f&uuml;r junge Helfende ist die Zeit mit Kindern wertvolle
-                Praxis &ndash; ob f&uuml;r P&auml;dagogik, Soziale Arbeit oder Medizin.
-                Bewertungen zufriedener Familien werden zu Referenzen, die man
-                vorzeigen kann.
-              </p>
-            </div>
-            <div className="audience-card">
-              <h3>Flexibel nach Ihrer Zeit</h3>
-              <p>
-                Sie bestimmen, wie viel Sie geben: der feste Nachmittag pro Woche,
-                gelegentliches Einspringen oder Hilfe in den Ferien. Ihr Profil
-                zeigt, was Sie anbieten &ndash; Familien richten sich danach.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="how-it-works">
-        <div className="container">
-          <h2>So funktioniert&apos;s</h2>
-          <div className="steps">
-            <div className="step">
-              <div className="step-number">1</div>
-              <h3>Profil erstellen</h3>
-              <p>Registrieren Sie sich als Elternteil &ndash; oder schenken Sie Zeit und w&auml;hlen Sie, als was Sie helfen m&ouml;chten.</p>
-            </div>
-            <div className="step">
-              <div className="step-number">2</div>
-              <h3>Passende Person finden</h3>
-              <p>Filtern Sie nach N&auml;he, Helfer-Kategorie und F&auml;higkeiten &ndash; und finden Sie die perfekte Erg&auml;nzung f&uuml;r Ihre Familie.</p>
-            </div>
-            <div className="step">
-              <div className="step-number">3</div>
-              <h3>Kennenlernen</h3>
-              <p>Nutzen Sie unseren Leitfaden f&uuml;r ein erstes Treffen und bauen Sie gegenseitiges Vertrauen auf.</p>
-            </div>
-            <div className="step">
-              <div className="step-number">4</div>
-              <h3>Gemeinsam starten</h3>
-              <p>Vereinbaren Sie regelm&auml;&szlig;ige Treffen und genie&szlig;en Sie die neue Verbindung.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="cta-section">
-        <div className="container">
-          <h2>Bereit f&uuml;r eine neue Verbindung?</h2>
-          <p>Registrieren Sie sich jetzt kostenlos und finden Sie Ihr Zeitnest &ndash; mehr Zeit f&uuml;r alle.</p>
-          <Link to="/register" className="btn btn-lg">Kostenlos starten</Link>
+          </Einblenden>
         </div>
       </section>
     </div>

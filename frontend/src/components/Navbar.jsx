@@ -1,6 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+
+// Sprung zum Inhalt für Tastatur und Vorleseprogramme (main bekommt kurz den Fokus)
+function zumInhalt(e) {
+  const main = document.querySelector('main');
+  if (!main) return;
+  e.preventDefault();
+  main.setAttribute('tabindex', '-1');
+  main.focus();
+  main.scrollIntoView();
+}
 
 function Navbar() {
   const { user, logout } = useAuth();
@@ -21,47 +31,48 @@ function Navbar() {
   }, [open]);
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Hauptnavigation">
+      <a href="#inhalt" className="skip-link" onClick={zumInhalt}>Zum Inhalt springen</a>
       <div className="container">
         <Link to={!user ? '/' : user.role === 'coordinator' ? '/koordination' : '/dashboard'} className="navbar-brand">
-          <img src="/logo.png" alt="Zeitnest Logo" className="navbar-logo" />
-          Zeitnest
+          <span className="navbar-medaillon"><img src="/logo-zeichen.png" alt="" className="navbar-logo" /></span>
+          <span className="navbar-wort">Zeitnest</span>
         </Link>
 
         <button
           className={`navbar-burger ${open ? 'active' : ''}`}
           onClick={() => setOpen(!open)}
-          aria-label="Menü öffnen"
+          aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
           aria-expanded={open}
         >
           <span /><span /><span />
         </button>
 
         <div className={`navbar-links ${open ? 'open' : ''}`}>
-          <Link to="/leitfaden">Leitfaden</Link>
+          <NavLink to="/leitfaden">Leitfaden</NavLink>
           {user ? (
             user.role === 'coordinator' ? (
               <>
-                <Link to="/koordination">Koordination</Link>
-                <Link to="/konto">Konto</Link>
-                {user.is_admin && <Link to="/admin">Admin</Link>}
+                <NavLink to="/koordination">Koordination</NavLink>
+                <NavLink to="/konto">Konto</NavLink>
+                {user.is_admin && <NavLink to="/admin">Admin</NavLink>}
                 <button onClick={handleLogout}>Abmelden</button>
               </>
             ) : (
               <>
-                <Link to="/suche">Suche</Link>
-                <Link to="/anfragen">Anfragen</Link>
-                <Link to="/kalender">Kalender</Link>
-                <Link to="/profil/bearbeiten">Profil</Link>
-                <Link to="/konto">Konto</Link>
-                {user.is_admin && <Link to="/admin">Admin</Link>}
+                <NavLink to="/suche">Suche</NavLink>
+                <NavLink to="/anfragen">Anfragen</NavLink>
+                <NavLink to="/kalender">Kalender</NavLink>
+                <NavLink to="/profil/bearbeiten">Profil</NavLink>
+                <NavLink to="/konto">Konto</NavLink>
+                {user.is_admin && <NavLink to="/admin">Admin</NavLink>}
                 <button onClick={handleLogout}>Abmelden</button>
               </>
             )
           ) : (
             <>
-              <Link to="/login">Anmelden</Link>
-              <Link to="/register" className="btn-primary">Registrieren</Link>
+              <NavLink to="/login">Anmelden</NavLink>
+              <NavLink to="/register" className="btn-primary">Registrieren</NavLink>
             </>
           )}
         </div>

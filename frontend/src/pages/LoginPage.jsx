@@ -85,7 +85,7 @@ function LoginPage() {
         <p style={{ textAlign: 'center', marginTop: '16px', fontSize: '0.9rem' }}>
           <Link to="/passwort-vergessen">Passwort vergessen?</Link>
         </p>
-        <p style={{ textAlign: 'center', marginTop: '12px', fontSize: '0.9rem', color: '#6b7c93' }}>
+        <p style={{ textAlign: 'center', marginTop: '12px', fontSize: '0.9rem', color: 'var(--text-light)' }}>
           Noch kein Konto? <Link to="/register">Jetzt registrieren</Link>
         </p>
       </div>

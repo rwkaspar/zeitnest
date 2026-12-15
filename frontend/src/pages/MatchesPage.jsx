@@ -89,7 +89,7 @@ function MatchesPage() {
                         <Avatar person={other} />
                         <div>
                           <Link to={`/profil/${other.id}`} style={{ fontWeight: '600' }}>{other.name}</Link>
-                          <p style={{ fontSize: '0.85rem', color: '#6b7c93' }}>{other.city} &middot; {received ? 'Empfangen' : 'Gesendet'}</p>
+                          <p style={{ fontSize: '0.85rem', color: 'var(--text-light)' }}>{other.city} &middot; {received ? 'Empfangen' : 'Gesendet'}</p>
                         </div>
                       </div>
                       <div className="match-actions">
@@ -118,7 +118,7 @@ function MatchesPage() {
                         <Avatar person={other} />
                         <div>
                           <Link to={`/profil/${other.id}`} style={{ fontWeight: '600' }}>{other.name}</Link>
-                          <p style={{ fontSize: '0.85rem', color: '#6b7c93' }}>{other.city}</p>
+                          <p style={{ fontSize: '0.85rem', color: 'var(--text-light)' }}>{other.city}</p>
                         </div>
                       </div>
                       <div className="match-actions">
@@ -133,7 +133,7 @@ function MatchesPage() {
 
             {declined.length > 0 && (
               <div>
-                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.2rem', marginBottom: '12px', color: '#999' }}>Abgelehnt ({declined.length})</h2>
+                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.2rem', marginBottom: '12px', color: 'var(--text-light)' }}>Abgelehnt ({declined.length})</h2>
                 {declined.map(match => {
                   const other = getOtherPerson(match);
                   return (
@@ -142,7 +142,7 @@ function MatchesPage() {
                         <Avatar person={other} />
                         <div>
                           <span style={{ fontWeight: '600' }}>{other.name}</span>
-                          <p style={{ fontSize: '0.85rem', color: '#6b7c93' }}>{other.city}</p>
+                          <p style={{ fontSize: '0.85rem', color: 'var(--text-light)' }}>{other.city}</p>
                         </div>
                       </div>
                       <span className="match-status declined">Abgelehnt</span>

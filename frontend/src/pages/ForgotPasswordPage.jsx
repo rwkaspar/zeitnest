@@ -36,7 +36,7 @@ function ForgotPasswordPage() {
         <div className="card auth-card" style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '3rem', marginBottom: '16px' }}>&#x1F4E7;</div>
           <h1>E-Mail gesendet</h1>
-          <p style={{ color: '#6b7c93', margin: '12px 0 24px' }}>
+          <p style={{ color: 'var(--text-light)', margin: '12px 0 24px' }}>
             Wenn ein Konto mit der Adresse <strong>{email}</strong> existiert,
             haben wir Ihnen einen Link zum Zur&uuml;cksetzen Ihres Passworts gesendet.
             Bitte pr&uuml;fen Sie auch Ihren Spam-Ordner.
@@ -65,7 +65,7 @@ function ForgotPasswordPage() {
           </button>
         </form>
 
-        <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '0.9rem', color: '#6b7c93' }}>
+        <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '0.9rem', color: 'var(--text-light)' }}>
           <Link to="/login">Zur&uuml;ck zur Anmeldung</Link>
         </p>
       </div>

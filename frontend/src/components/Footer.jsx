@@ -24,15 +24,32 @@ function Footer() {
 
   return (
     <footer className="footer">
-      <div className="container">
-
-        <p>&copy; 2026 Zeitnest &middot; Zeit schenken. Zeit gewinnen.</p>
-        <div className="footer-links">
-          <a href="/leitfaden">Leitfaden</a>
+      <div className="container footer-raster">
+        <div className="footer-marke">
+          <a href="/" className="footer-brand">
+            <span className="navbar-medaillon"><img src="/logo-zeichen.png" alt="" /></span>
+            <span>Zeitnest</span>
+          </a>
+          <p className="footer-motto">Zeit schenken. <em>Zeit gewinnen.</em></p>
+          <p>
+            Kostenlose, gemeinn&uuml;tzige Plattform f&uuml;r freiwillige Kinderbetreuung &ndash;
+            Wunschgro&szlig;eltern, Studierende, Nachbarschaftshilfe und Patenfamilien.
+          </p>
+        </div>
+        <nav className="footer-links" aria-label="Zeitnest">
+          <span className="augenbraue">Zeitnest</span>
+          <a href="/leitfaden">Kennenlern-Leitfaden</a>
+          <a href="mailto:info@zeitnest.org">info@zeitnest.org</a>
+        </nav>
+        <nav className="footer-links" aria-label="Rechtliches">
+          <span className="augenbraue">Rechtliches</span>
           <a href="/agb">AGB</a>
           <a href="/datenschutz">Datenschutz</a>
           <a href="/impressum">Impressum</a>
-        </div>
+        </nav>
+      </div>
+      <div className="container footer-unten">
+        <p>&copy; 2026 Zeitnest &middot; Zeit schenken. Zeit gewinnen.</p>
         <p className="footer-attribution">
           <a
             href="https://neotactiq.ai"

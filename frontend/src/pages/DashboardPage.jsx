@@ -218,7 +218,7 @@ function DashboardPage() {
                     </div>
                     <div>
                       <h4>{otherName}</h4>
-                      <p style={{ fontSize: '0.85rem', color: '#6b7c93' }}>{otherCity}</p>
+                      <p style={{ fontSize: '0.85rem', color: 'var(--text-light)' }}>{otherCity}</p>
                     </div>
                   </div>
                   <span className="btn btn-sm btn-secondary">Nachricht senden</span>

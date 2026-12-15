@@ -184,7 +184,7 @@ function MessagesPage() {
               </button>
             </form>
           ) : (
-            <p style={{ textAlign: 'center', padding: '16px', color: '#6b7c93', fontSize: '0.9rem' }}>
+            <p style={{ textAlign: 'center', padding: '16px', color: 'var(--text-light)', fontSize: '0.9rem' }}>
               Nachrichten k&ouml;nnen erst nach Annahme der Anfrage gesendet werden.
             </p>
           )}

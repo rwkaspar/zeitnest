@@ -85,7 +85,7 @@ function ProfilePage() {
                 &#x2713; F&uuml;hrungszeugnis gepr&uuml;ft
               </span>
             )}
-            <p style={{ color: '#6b7c93' }}>&#x1F4CD; {profile.city || 'Keine Angabe'}</p>
+            <p style={{ color: 'var(--text-light)' }}>&#x1F4CD; {profile.city || 'Keine Angabe'}</p>
             <span className={`role-badge ${profile.role}`}>{roleLabel}</span>
           </div>
 
@@ -176,7 +176,7 @@ function ProfilePage() {
                     <strong>{review.first_name} {review.last_name}</strong>
                     <span>{'&#x2B50;'.repeat(review.rating)}</span>
                   </div>
-                  {review.comment && <p style={{ fontSize: '0.9rem', color: '#6b7c93' }}>{review.comment}</p>}
+                  {review.comment && <p style={{ fontSize: '0.9rem', color: 'var(--text-light)' }}>{review.comment}</p>}
                 </div>
               ))}
             </div>

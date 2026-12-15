@@ -44,7 +44,7 @@ function ResetPasswordPage() {
         <div className="card auth-card" style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '3rem', marginBottom: '16px' }}>&#x2705;</div>
           <h1>Passwort ge&auml;ndert</h1>
-          <p style={{ color: '#6b7c93', margin: '12px 0 24px' }}>
+          <p style={{ color: 'var(--text-light)', margin: '12px 0 24px' }}>
             Ihr Passwort wurde erfolgreich ge&auml;ndert. Sie k&ouml;nnen sich jetzt anmelden.
           </p>
           <Link to="/login" className="btn btn-primary">Jetzt anmelden</Link>

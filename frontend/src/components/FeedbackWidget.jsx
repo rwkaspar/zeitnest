@@ -88,7 +88,7 @@ function FeedbackWidget() {
                   style={{ width: '100%', resize: 'vertical' }}
                 />
 
-                <p style={{ fontSize: '0.78rem', color: '#8a97a5', margin: '8px 0 14px' }}>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-light)', margin: '8px 0 14px' }}>
                   Bitte keine pers&ouml;nlichen Daten angeben &mdash; die Meldung wird
                   automatisiert als &ouml;ffentliches GitHub-Issue weiterverarbeitet.
                 </p>

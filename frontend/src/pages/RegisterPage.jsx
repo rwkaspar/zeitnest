@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { HELPER_CATEGORIES } from '../constants/profileOptions';
+import { ZeichenHausHerz, ZeichenSanduhr } from '../components/Zeichen';
 
 function RegisterPage() {
   const inviteToken = typeof window !== 'undefined' ? sessionStorage.getItem('pendingFamilyInviteToken') : null;
@@ -96,14 +97,14 @@ function RegisterPage() {
             <input type="hidden" name="role" value="parent" />
           ) : (
             <div className="role-selector">
-              <div className={`role-option ${formData.role === 'parent' ? 'active' : ''}`} onClick={() => setFormData(p => ({ ...p, role: 'parent' }))}>
-                <span className="role-icon">&#x1F468;&#x200D;&#x1F469;&#x200D;&#x1F467;</span>
+              <button type="button" aria-pressed={formData.role === 'parent'} className={`role-option ${formData.role === 'parent' ? 'active' : ''}`} onClick={() => setFormData(p => ({ ...p, role: 'parent' }))}>
+                <span className="role-icon"><ZeichenHausHerz groesse={26} /></span>
                 <span className="role-label">Elternteil</span>
-              </div>
-              <div className={`role-option ${formData.role === 'grandparent' ? 'active' : ''}`} onClick={() => setFormData(p => ({ ...p, role: 'grandparent' }))}>
-                <span className="role-icon">&#x1F9D3;</span>
+              </button>
+              <button type="button" aria-pressed={formData.role === 'grandparent'} className={`role-option ${formData.role === 'grandparent' ? 'active' : ''}`} onClick={() => setFormData(p => ({ ...p, role: 'grandparent' }))}>
+                <span className="role-icon"><ZeichenSanduhr groesse={26} /></span>
                 <span className="role-label">Ich schenke Zeit</span>
-              </div>
+              </button>
             </div>
           )}
 
@@ -177,7 +178,7 @@ function RegisterPage() {
           </button>
         </form>
 
-        <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '0.9rem', color: '#6b7c93' }}>
+        <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '0.9rem', color: 'var(--text-light)' }}>
           Bereits ein Konto? <Link to="/login">Jetzt anmelden</Link>
         </p>
       </div>
