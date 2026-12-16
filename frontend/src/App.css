@@ -2116,7 +2116,14 @@ table { border-collapse: collapse; }
   .guide-schritte::before { display: none; }
   .guide-schritte .guide-step { margin-left: 0; }
   .guide-nr { position: static; width: 54px; height: 54px; font-size: 1.45rem; margin-bottom: 14px; box-shadow: 0 0 22px rgba(242, 181, 68, 0.3); }
-  .feedback-fab { bottom: 12px; right: 12px; padding: 8px 14px; }
+  /* Am Handy nur ein runder Knopf mit Sprechblase. Auf langen Seiten kommt er erst beim Hochscrollen und am Seitenende,
+     beim Weiterlesen rutscht er wieder weg (siehe FeedbackWidget.jsx). */
+  .feedback-fab { bottom: 14px; right: 14px; width: 48px; height: 48px; min-height: 0; padding: 0; justify-content: center;
+    font-size: 1.3rem; transition: transform 0.3s var(--weich), opacity 0.3s; }
+  .feedback-fab-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .feedback-fab.versteckt { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  .feedback-fab.versteckt:focus-visible { transform: none; opacity: 1; pointer-events: auto; }
+  .footer { padding-bottom: 76px; }
 }
 
 /* Bewegung nur, wenn sie erwünscht ist */

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
 // Schwebender Feedback-Button (alle Seiten): Bug melden / Idee vorschlagen.
@@ -11,6 +11,25 @@ function FeedbackWidget() {
   const [state, setState] = useState('idle'); // idle | sending | done | error
   const [error, setError] = useState('');
   const location = useLocation();
+  // Am Handy verdeckt ein schwebender Knopf immer etwas. Deshalb zeigt er sich dort nur, wenn die Seite ganz passt,
+  // am Seitenende und beim Hochscrollen; beim Weiterlesen rutscht er weg. Wirkung nur per CSS unter 640px,
+  // am Desktop bleibt er immer stehen.
+  const [versteckt, setVersteckt] = useState(false);
+  useEffect(() => {
+    let letzte = window.scrollY;
+    const amEnde = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    function beimScrollen() {
+      const y = window.scrollY;
+      if (amEnde()) setVersteckt(false);
+      else if (y > letzte + 6) setVersteckt(true);
+      else if (y < letzte - 6) setVersteckt(false);
+      letzte = y;
+    }
+    // nach dem Laden oder Seitenwechsel: auf langen Seiten erst einmal aus dem Weg
+    const t = setTimeout(() => setVersteckt(!amEnde()), 300);
+    window.addEventListener('scroll', beimScrollen, { passive: true });
+    return () => { clearTimeout(t); window.removeEventListener('scroll', beimScrollen); };
+  }, [location.pathname]);
 
   async function submit(e) {
     e.preventDefault();
@@ -44,8 +63,9 @@ function FeedbackWidget() {
 
   return (
     <>
-      <button className="feedback-fab" onClick={() => setOpen(true)} title="Fehler melden oder Idee vorschlagen">
-        &#x1F4AC; Feedback
+      <button className={`feedback-fab${versteckt ? ' versteckt' : ''}`} onClick={() => setOpen(true)}
+        title="Fehler melden oder Idee vorschlagen" aria-label="Feedback: Fehler melden oder Idee vorschlagen">
+        <span aria-hidden="true">&#x1F4AC;</span><span className="feedback-fab-text"> Feedback</span>
       </button>
 
       {open && (
