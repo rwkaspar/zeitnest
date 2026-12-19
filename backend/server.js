@@ -8,10 +8,13 @@ const { initDatabase } = require('./database');
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-// App läuft hinter Cloudflare Tunnel + nginx: ohne trust proxy sähen alle
-// Nutzer wie eine IP aus und teilten sich JEDES Rate-Limit-Budget (inkl. Login).
-// Der Port ist nicht öffentlich exponiert (nur Tunnel), daher ist das sicher.
-app.set('trust proxy', true);
+// App läuft hinter Cloudflare Tunnel (cloudflared -> App, im LAN auch nginx -> App):
+// ohne trust proxy sähen alle Nutzer wie eine IP aus und teilten sich JEDES
+// Rate-Limit-Budget (inkl. Login). Genau EIN Proxy-Sprung wird vertraut: req.ip ist
+// dann der rechte Eintrag in X-Forwarded-For, den Cloudflare bzw. nginx selbst
+// anhängt. Mit `true` galt der linke Eintrag, den jeder Client fälschen kann
+// (ERR_ERL_PERMISSIVE_TRUST_PROXY, Robert 19.12.2026 freigegeben).
+app.set('trust proxy', 1);
 
 // Security headers
 app.use(helmet({
